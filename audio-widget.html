@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Audio Playlist</title>
+<style>
+body { font-family: Arial, sans-serif; background:#111; color:#eee; padding:20px; }
+.container { max-width:600px; margin:auto; background:#222; padding:20px; border-radius:10px; }
+audio { width:100%; margin-bottom:15px; }
+.track { padding:10px; background:#333; margin:5px 0; border-radius:6px; cursor:pointer; }
+.track.active { background:#555; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>My Playlist</h2>
+<audio id="player" controls></audio>
+
+<div id="tracks">
+  <!-- Replace the URLs below with your MP3 file URLs -->
+  <div class="track" data-src="https://example.com/song1.mp3">Song 1</div>
+  <div class="track" data-src="https://example.com/song2.mp3">Song 2</div>
+  <div class="track" data-src="https://example.com/song3.mp3">Song 3</div>
+</div>
+</div>
+
+<script>
+const player = document.getElementById('player');
+const tracks = document.querySelectorAll('.track');
+
+tracks.forEach(t => {
+  t.addEventListener('click', () => {
+    tracks.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    player.src = t.dataset.src;
+    player.play();
+  });
+});
+</script>
+</body>
+</html>
